@@ -1,18 +1,26 @@
-// main.ts - Seven-Day Desk-Break Plan entry program (Node 22, stdlib only).
-//
-// Writes the seven-day desk-break plan to /output/entry.txt
+// Seven-Day Desk-Break Plan — make.fun bounty
+// u-kiencx-seven-day-desk-break-plan-ca8b5309
+// Writes the plan (one 5-minute, no-equipment routine a day) to /output/entry.txt
 // (or MAKEFUN_OUTPUT_DIR when set, for local runs).
-// The plan is 941 characters: inside the gate of 1-1000 characters.
-// Run locally with:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
-// The program is deterministic: two runs write the same bytes.
+// The gate needs 1–1000 UTF-8 characters; the plan below is 945 characters.
+// Deterministic: two runs write the same bytes.
 
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const PLAN = "Seven-Day Desk-Break Plan: 5 min a day, no equipment, at your desk. Start when your coffee goes cold.\nEvery day: look 6 m away 20 s, blink 10x; finish with 4 slow breaths, in 4 s, out 6 s.\nDay 1 - 09:30 neck: 10 chin tucks, hold 5 s; 5 neck rolls each way; 10 shoulder rolls back.\nDay 2 - 11:00 shoulders: 10 blade squeezes, hold 5 s; 10 arm circles each way; clasp hands behind back, lift 15 s.\nDay 3 - 13:15 eyes: look 6 m away 20 s x3; 10 slow blinks; warm palms over closed eyes 30 s.\nDay 4 - 15:00 back: seated twist each side, hold 20 s; arch and round back 8x; stand, reach up 15 s.\nDay 5 - 16:30 posture: sit tall, chin back, hold 10 s x5; 10 blade squeezes; stand tall 30 s.\nDay 6 - 10:00 wrists: 10 wrist circles each way; fingers wide, hold 5 s x5; 10 fist-opens.\nDay 7 - 14:00 reset: favourite move from Days 1-6 for 2 min, then 10 slow breaths, in 4 s, out 6 s.\nSlow and pain-free only. Stop if anything hurts or you feel dizzy.";
+const plan = [
+  "Seven-Day Desk-Break Plan: 5 min a day, no equipment. Start when your coffee goes cold.",
+  "Mon 10:30 — Neck: 6 chin tucks, hold 5 sec. Eyes: 20 ft, 20 sec. Sit tall. Breathe 4 in, 6 out, x4.",
+  "Tue 10:30 — Shoulders: 8 slow rolls each way; blade squeeze, 5 sec, x4. Blink x10. Breathe 4 in, 6 out, x4.",
+  "Wed 10:30 — Spine: seated twist each side, hold 15 sec; arch and round 5x. Eyes: 20 ft, 20 sec. Breathe 4 in, 6 out, x4.",
+  "Thu 10:30 — Wrists: 10 circles each way; finger spread, 5 sec, x3. Ears over shoulders. Breathe 4 in, 6 out, x4.",
+  "Fri 10:30 — Legs: stand, hold chair: 10 calf raises, 10 knee lifts a side. Eyes: 20 ft, 20 sec. Breathe 4 in, 6 out, x4.",
+  "Sat 11:00 — Favourites: best Mon-Fri move twice. Eyes: 20 ft, 20 sec. Breathe 4 in, 6 out, x6.",
+  "Sun 11:00 — Teach it: show one move to someone nearby; teaching makes it stick. Then the whole week in 5 min. Breathe 4 in, 6 out, x6.",
+  "Slow, never bounce or force. Stop if it hurts or you feel dizzy.",
+].join("\n");
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, 'entry.txt'), PLAN + '\n', 'utf8');
-console.log('wrote entry.txt (' + [...PLAN].length + ' chars)');
+writeFileSync(join(outDir, "entry.txt"), plan + "\n", "utf8");
+console.log(`Wrote ${join(outDir, "entry.txt")} (${[...plan].length} chars)`);
